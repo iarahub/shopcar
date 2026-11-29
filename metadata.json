@@ -1,0 +1,6 @@
+{
+  "name": "Onix 2024 Interativo · Estúdio 3D e Som Real",
+  "description": "Explorador técnico interativo em 3D do Chevrolet Onix 2024 1.0 Turbo Flex com partida real do motor, acelerador, turbo, isolamento acústico e vista explodida.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

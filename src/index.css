@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #EFECE4;
+    color: #1C1B18;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom crisp range input for automotive controls */
+input[type='range'].onix-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].onix-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #D6D0C4;
+}
+
+input[type='range'].onix-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #1C1B18;
+  border: 2px solid #FAF7F0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  margin-top: -5px;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].onix-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].onix-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #D6D0C4;
+}
+
+input[type='range'].onix-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #1C1B18;
+  border: 2px solid #FAF7F0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes onix-gear-shift {
+  0% {
+    transform: translateY(0) scale(1);
+    background-color: transparent;
+  }
+  20% {
+    transform: translateY(-2px) scale(1.1);
+    background-color: #BCE7CA;
+    box-shadow: 0 0 0 3px rgba(123, 196, 150, 0.45);
+  }
+  45% {
+    transform: translateY(1px) scale(0.97);
+    background-color: #D7F2E0;
+    box-shadow: 0 0 0 2px rgba(123, 196, 150, 0.28);
+  }
+  70% {
+    transform: translateY(-0.5px) scale(1.03);
+    background-color: #E7F7EC;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.animate-gear-shift {
+  animation: onix-gear-shift 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gear-shift {
+    animation: none;
+    background-color: #BCE7CA;
+  }
+}
